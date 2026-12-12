@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parabéns, Dr. Hafemann</title>
+<meta name="claude:search" content="A small congratulations page for a newly graduated doctor, reached by scanning a QR code on a Rubik's cube. It shows a big greeting, a playful formula and a gallery of funny dog and cat GIFs and pictures. Bright yellow, blue and green, like a party card or a digital greeting card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--y:light-dark(#ffdf00,#0a2a6b);--b:light-dark(#002776,#ffdf00);--g:light-dark(#009c3b,#3fd27a);--bg:light-dark(#ffffff,#061a45);--ink:light-dark(#0b1a3a,#f4f6ff);--card:light-dark(#f3f6ff,#0d2a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.f{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--y);color:var(--b);padding:40px 16px 48px}
+.hw{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,68px);font-weight:800}
+.hero p{font-size:18px;margin:14px 0 22px;max-width:30em}
+.f{font-size:clamp(36px,6vw,56px);font-weight:800;color:var(--g);font-style:italic}
+.f sub{font-size:.42em;font-style:normal}
+.gif{border-radius:22px;overflow:hidden;border:6px solid var(--b);transform:rotate(1.5deg);box-shadow:0 18px 40px #00277633}
+@media(max-width:700px){.hw{grid-template-columns:1fr}.gif{max-width:420px;margin:0 auto}}
+</style>
+<section class="hero">
+  <div class="hw">
+    <div>
+      <h1>Parabéns,<br>Dr. Hafemann!</h1>
+    </div>
+    <div class="gif"><img src="chihuahua.gif" alt="A wide-eyed chihuahua next to a beer bottle"></div>
+  </div>
+</section>
+
+<style>
+.gal{padding:32px 16px 52px}
+.gal h2{font-size:clamp(30px,4.5vw,42px);max-width:1100px;margin:0 auto 22px;color:var(--b)}
+.grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px}
+.card{background:var(--card);border-radius:18px;overflow:hidden}
+.card p{margin:0;padding:12px 16px 16px;font-weight:600}
+.card a{font-weight:400;font-size:14px;margin-left:6px}
+</style>
+<section class="gal">
+  <div class="grid" id="grid"></div>
+</section>
+
+
+<script>
+{
+  const items=[
+    {src:"cat_gym.jpg",alt:"A white kitten flopped over a dumbbell",cap:"Post-defense recovery",link:"https://media1.tenor.com/m/YzNBMOWfKKYAAAAC/cat.gif"},
+    {src:"rose.jpg",alt:"A chihuahua in a dress holding a red rose in its mouth",cap:"A rose for the new doctor"},
+    {src:"shades.jpg",alt:"A dog in sunglasses lounging",cap:"Next stop: Padova"},
+    {src:"sunflower.jpg",alt:"A grinning dog in a sunflower costume",cap:"Pure positive energy"}
+  ];
+  document.getElementById("grid").innerHTML=items.map(i=>
+    `<div class="card"><img src="${i.src}" alt="${i.alt}" loading="lazy"><p>${i.cap}</p></div>`
+  ).join("");
+}
+</script>
+</body>
+</html>
